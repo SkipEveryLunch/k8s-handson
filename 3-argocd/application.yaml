@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: web-stg
+  namespace: argocd          # Argo CDがいる場所に置く
+spec:
+  project: default
+  source:                    # どこを見る？
+    repoURL: https://github.com/SkipEveryLunch/k8s-handson
+    targetRevision: main
+    path: 1-kustomize/overlays/stg
+  destination:               # どこに反映する？
+    server: https://kubernetes.default.svc
+    namespace: web-stg
+  syncPolicy:
+    automated:
+      prune: true            # Gitから消えたものは、クラスターからも消す
+      selfHeal: true         # 手で変えられたら、元に戻す
